@@ -1,0 +1,115 @@
+.container {
+    padding: var(--space-lg);
+}
+
+/* Header chào mừng */
+.welcomeSection {
+    margin-bottom: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcomeText {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+}
+
+.shiftBadge {
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: 20px;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+/* Lưới bàn */
+.tableGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.tableCard {
+    background: var(--bg-white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-md);
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 2px solid transparent;
+}
+
+.tableCard:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.tableCard.free {
+    border-color: var(--success);
+}
+
+.tableCard.occupied {
+    border-color: var(--warning);
+}
+
+.tableCard.reserved {
+    border-color: var(--info);
+}
+
+.tableName {
+    font-weight: 700;
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-xs);
+}
+
+.tableStatus {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.seats {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+}
+
+/* Đơn đang phục vụ */
+.activeOrders {
+    margin-top: var(--space-lg);
+}
+
+.sectionTitle {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+}
+
+.orderCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-white);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--space-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.orderInfo {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.loading,
+.error {
+    text-align: center;
+    padding: var(--space-xl);
+}
+
+.error {
+    color: var(--danger);
+}

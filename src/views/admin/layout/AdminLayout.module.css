@@ -1,0 +1,13 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-page);
+}
+
+.content {
+    flex: 1;
+    margin-left: 240px;
+    /* đúng chiều rộng sidebar */
+    padding: var(--space-lg);
+    overflow-y: auto;
+}
