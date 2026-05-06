@@ -1,0 +1,10 @@
+.modalContent {
+    min-width: 300px;
+    text-align: center;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}

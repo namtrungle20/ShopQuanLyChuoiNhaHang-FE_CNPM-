@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuthState } from './models/auth/auth.model';
+import { AuthProvider, useAuthState } from './context/AuthContext';
 import LoginPage from './pages/LoginPage';
-import HomePage from './pages/HomePage';               // Giao diện nhân viên
+import HomePage from './pages/HomePage';
+import AdminLayout from './views/admin/layout/AdminLayout';
+import PlaceholderPage from './pages/PlaceholderPage'; // tạm
 import AdminDashboardPage from './pages/AdminDashboardPage'; // Đã có từ trước
 import './assets/styles/global.css';
 
@@ -33,7 +35,7 @@ function App() {
           <Route
             path="/staff"
             element={
-              <ProtectedRoute allowedRoles={['staff']}>
+              <ProtectedRoute allowedRoles={['staff', 'admin']}>
                 <HomePage />
               </ProtectedRoute>
             }
@@ -41,19 +43,30 @@ function App() {
 
           {/* Giao diện admin */}
           <Route
-            path="/admin/dashboard"
+            path="/admin"
             element={
               <ProtectedRoute allowedRoles={['admin']}>
-                <AdminDashboardPage />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
+          >
+
+            <Route index element={<AdminDashboardPage />} />
+            {/* Các route con tạm thời sử dụng PlaceholderPage */}
+            <Route path="branches" element={<PlaceholderPage feature="Chi nhánh" />} />
+            <Route path="employees" element={<PlaceholderPage feature="Nhân viên" />} />
+            <Route path="users" element={<PlaceholderPage feature="Tài khoản" />} />
+            <Route path="menu" element={<PlaceholderPage feature="Thực đơn" />} />
+            <Route path="tables" element={<PlaceholderPage feature="Bàn ăn" />} />
+            <Route path="orders" element={<PlaceholderPage feature="Đơn hàng" />} />
+            <Route path="reports" element={<PlaceholderPage feature="Báo cáo" />} />
+          </Route>
 
           {/* Redirect mặc định */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
-    </BrowserRouter>
+    </BrowserRouter >
   );
 }
 

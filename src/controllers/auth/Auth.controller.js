@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { loginAPI } from '../../models/auth/auth.model';
+import { useAuthState } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { useAuthState, loginAPI } from '../../models/auth/auth.model';
 
 export const useAuthController = () => {
     const { login } = useAuthState();
@@ -16,7 +17,7 @@ export const useAuthController = () => {
             login(userData);      // Lưu vào context
             // Điều hướng dựa trên role
             if (userData.role === 'admin') {
-                navigate('/admin/dashboard', { replace: true });
+                navigate('/admin', { replace: true });
             } else {
                 navigate('/staff', { replace: true });
             }

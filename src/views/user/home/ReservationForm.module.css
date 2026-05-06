@@ -1,0 +1,9 @@
+.formGroup {
+    margin-bottom: var(--space-md);
+}
+
+.label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+}

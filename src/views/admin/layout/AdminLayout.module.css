@@ -7,7 +7,18 @@
 .content {
     flex: 1;
     margin-left: 240px;
-    /* đúng chiều rộng sidebar */
-    padding: var(--space-lg);
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topBar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-lg);
+    /* space before Outlet content */
 }
