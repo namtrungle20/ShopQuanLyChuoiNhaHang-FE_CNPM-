@@ -67,6 +67,7 @@ const HomePage = () => {
             cancelOrder={cancelOrder}
             onConfirmCancelOrder={confirmCancelOrder}
             onCloseCancelModal={closeCancelModal}
+
             showOrderDetail={showOrderDetail}
             selectedOrder={selectedOrder}
             onViewOrder={handleViewOrder}
